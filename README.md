@@ -40,9 +40,3 @@ This script goes beyond simple DOM manipulation to ensure high stability:
 
 This project is licensed under the **Apache License 2.0**.
 
----
-
-### 💡 Friend's Note
-
-If you're uploading this to GitHub, make sure to include a proper `LICENSE` file (MIT is recommended) and perhaps a `CONTRIBUTING.md` if you really want to encourage others to help out. The README looks professional, so it should be fine.
-
