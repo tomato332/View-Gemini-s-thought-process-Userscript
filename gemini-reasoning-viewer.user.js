@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Gemini Reasoning Inline Viewer (Observer & Scroll-Lock Optimized)
 // @namespace    http://tampermonkey.net/
-// @version      10.0
+// @version      10.1
 // @description  Uses MutationObserver and requestAnimationFrame to prioritize handling the 'more' button within tables and perfects scroll control.
 // @author       Your Friend
 // @match        https://gemini.google.com/*
@@ -36,11 +36,12 @@
         const { selectors = [], textMatch = null, root = document, all = false } = config;
 
         for (const selector of selectors) {
-            const elements = all ? Array.from(root.querySelectorAll(selector)) : [root.querySelector(selector)].filter(Boolean);
-            for (const el of elements) {
-                if (!textMatch || el.textContent.includes(textMatch)) {
-                    return el;
-                }
+            const elements = Array.from(root.querySelectorAll(selector));
+            const matches = textMatch
+                ? elements.filter(el => el.textContent.includes(textMatch))
+                : elements;
+            if (matches.length > 0) {
+                return all ? matches : matches[0];
             }
         }
         return null;
